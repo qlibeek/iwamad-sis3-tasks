@@ -13,7 +13,9 @@ export default function TasksScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>My Tasks</Text>
+      <Text style={styles.count}>
+        {tasks.length} {tasks.length === 1 ? 'task' : 'tasks'}
+      </Text>
 
       <Text style={styles.hint}>
         Swipe left to delete a task.
@@ -75,6 +77,10 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 20,
     paddingTop: 105,
+  },
+  count: {
+  fontSize: 15,
+  marginBottom: 8,
   },
   title: {
     fontSize: 30,
