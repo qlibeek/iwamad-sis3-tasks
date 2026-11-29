@@ -41,6 +41,7 @@ export default function NewTaskScreen() {
 
       <TextInput
         value={title}
+        maxLength={80}
         onChangeText={(value) => {
           setTitle(value)
           setMessage('')
@@ -48,6 +49,10 @@ export default function NewTaskScreen() {
         placeholder="Task title"
         style={styles.input}
       />
+
+      <Text style={styles.counter}>
+        {title.length}/80
+      </Text>
 
       <Pressable
         onPress={handleSave}
@@ -70,6 +75,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 20,
+  },
+  counter: {
+  fontSize: 13,
+  marginBottom: 14,
   },
   title: {
     fontSize: 30,
